@@ -3,6 +3,11 @@
 All notable changes to this kit. The version in `VERSION` is the one installed on an agent.
 `dam kit changes <agent>` shows what an update brings; `dam kit update <agent>` takes it.
 
+## 0.4.5 (2026-12-03)
+
+- Onboarding forms: the agent checks a form with `check_chat_form` before it writes the reply and sends the explanation once. Before, it sent an unchecked form with a JSON error, the platform sent it back, and the owner saw the welcome text three times. Forms stay small (at most three questions, one button).
+- **On update:** nothing to do by hand.
+
 ## 0.4.4 (2026-12-03)
 
 - The kit asks for one Slack connection. A second, optional slot showed the same connection twice in the starter kit dialog and left no way to add another one there. More workspaces are added after creation (ONBOARDING.md → Add a workspace).
