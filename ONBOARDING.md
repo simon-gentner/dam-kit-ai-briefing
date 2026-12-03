@@ -36,10 +36,10 @@ List this agent's Slack servers: every MCP server whose tools start with `slack_
 
 1. Open **Settings → Connections** and expand the connection `<connection>`. It lists the agents that use it.
 2. Next to `<agent>`, click **Tool access**.
-3. Set the group of write tools to **Block**. Then open that group and set `slack_list_user_channels`, `slack_read_list` and `slack_read_list_comments` to **Allow**: they only read, but the platform lists them as write tools.
+3. Set the group of write tools to **Block**. Then click the group to expand it and set `slack_list_user_channels`, `slack_read_list` and `slack_read_list_comments` to **Allow**: they only read, but the platform lists them as write tools.
 4. Click **Save**. It takes effect at once, without a restart.
 
-Ask the owner to confirm it is done for every Slack connection, and do not continue before they have. Give the command line only if the owner asks for it:
+Ask the owner to confirm it is done for every Slack connection, and do not continue before they have. Then check it: call `slack_list_user_channels` with `limit: 1` on every Slack server. If the platform refuses it ("Refused by the platform's egress gateway"), the write group is blocked but the three exceptions are missing: tell the owner to expand the group, set the three tools to **Allow** and save, and check again. Never call a write tool to test the block. Tick `guard` only when the check passes on every server. Give the command line only if the owner asks for it:
 
 ```bash
 dam connection scope <connection> --agent <agent> --write block --tool slack_list_user_channels=allow --tool slack_read_list=allow --tool slack_read_list_comments=allow
@@ -50,7 +50,7 @@ Say once, in plain words: *This agent reads Slack as you. Never share it, and bi
 ## 2. Owner and workspaces (`owner`)
 
 - `slack_read_user_profile` **without** `user_id` on the first Slack server: that is the owner. Tell the owner, as a statement and not as a question, whom the connection acts as: the name, email and workspace from that profile, e.g. *"Slack shows this connection as Simon Gentner (simon@example.com) in the workspace IBM Data and AI."* Add that they can say so if that is not them. Never ask about the account without naming it. If the owner says it is not them, someone else's Slack account is connected: stop. Otherwise the owner is confirmed when they continue.
-- For every Slack server: one search with `slack_search_public_and_private` (`query: "a"`, `limit: 1`), and take the `permalink_base` from the permalink. Suggest a workspace name.
+- For every Slack server: one search with `slack_search_public_and_private` (filter `from:<@USER_ID>` with the owner's user ID on that server, `limit: 1`), and take only the `permalink_base` from the permalink; do not read, quote or summarize the hit. Suggest a workspace name.
 - `language`: the language the owner writes in during this onboarding. Mention that replies always follow the language of their message and that only the scheduled briefing uses `language`.
 - Ask for the title of the Community block (suggestion: "🏢 <workspace name> Community", or just "🏢 Community", in `language`).
 
