@@ -49,7 +49,7 @@ Say once, in plain words: *This agent reads Slack as you. Never share it, and bi
 
 ## 2. Owner and workspaces (`owner`)
 
-- `slack_read_user_profile` **without** `user_id` on the first Slack server: that is the owner. Show the name and have it confirmed.
+- `slack_read_user_profile` **without** `user_id` on the first Slack server: that is the owner. Tell the owner, as a statement and not as a question, whom the connection acts as: the name, email and workspace from that profile, e.g. *"Slack shows this connection as Simon Gentner (simon@example.com) in the workspace IBM Data and AI."* Add that they can say so if that is not them. Never ask about the account without naming it. If the owner says it is not them, someone else's Slack account is connected: stop. Otherwise the owner is confirmed when they continue.
 - For every Slack server: one search with `slack_search_public_and_private` (`query: "a"`, `limit: 1`), and take the `permalink_base` from the permalink. Suggest a workspace name.
 - `language`: the language the owner writes in during this onboarding. Mention that replies always follow the language of their message and that only the scheduled briefing uses `language`.
 - Ask for the title of the Community block (suggestion: "🏢 <workspace name> Community", or just "🏢 Community", in `language`).

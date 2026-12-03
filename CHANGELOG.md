@@ -3,6 +3,11 @@
 All notable changes to this kit. The version in `VERSION` is the one installed on an agent.
 `dam kit changes <agent>` shows what an update brings; `dam kit update <agent>` takes it.
 
+## 0.4.6 (2026-12-03)
+
+- Onboarding names the connected Slack account (name, email, workspace) as a statement instead of asking "Is this your Slack account?" without saying which account.
+- **On update:** nothing to do by hand.
+
 ## 0.4.5 (2026-12-03)
 
 - Onboarding forms: the agent checks a form with `check_chat_form` before it writes the reply and sends the explanation once. Before, it sent an unchecked form with a JSON error, the platform sent it back, and the owner saw the welcome text three times. Forms stay small (at most three questions, one button).
