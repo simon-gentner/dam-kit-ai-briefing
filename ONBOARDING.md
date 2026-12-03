@@ -4,7 +4,9 @@ Sets up a new ai-briefing agent, **once per agent**. Every step is safe to repea
 
 Skip if `~/.ai-briefing-onboarded` exists. Then only [`AGENTS.md`](AGENTS.md) applies, unless the owner wants to **add a workspace** (below).
 
-Talk to the owner in the language they write in.
+**Who you talk to.** In this runbook, "the owner" is the person in this conversation. Talk to them directly ("you", "your Slack account"), never about "the owner" in the third person. Run the whole onboarding in this conversation: ask here and wait for the answer here. Never post onboarding questions to the Slack channel (`post`, `start_thread`); the channel is for questions after onboarding.
+
+Talk to the owner in the language they write in. If they have not written yet, use the language of the platform's message that started this session.
 
 **How to ask.** When this conversation announces chat forms, ask every question with fixed answers (yes/no, a choice, a pick from a list) as a chat form: take the format from the `platform-chat-forms` skill, never write it from memory. **Check first, then reply once:** build the form, run `check_chat_form` on it until it passes, and only then write your reply, with the explanation once and the checked form at its end. Never send a form you have not checked, and never repeat the explanation in a second message. Keep forms small: at most three questions, choices and text fields only, and one button. Put your recommendation first. When the owner has to do something elsewhere (e.g. in the web app), the form only asks them to confirm it is done. Open questions (names, topics, URLs) are text fields or plain text. Without chat forms (e.g. in a Slack thread), ask in plain text with a numbered list.
 

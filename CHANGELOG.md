@@ -3,6 +3,11 @@
 All notable changes to this kit. The version in `VERSION` is the one installed on an agent.
 `dam kit changes <agent>` shows what an update brings; `dam kit update <agent>` takes it.
 
+## 0.5.1 (2026-12-03)
+
+- Onboarding talks to you directly instead of about "the owner", and stays in the web chat: it no longer posts its questions to the Slack channel, where answers did not come back to the session.
+- **On update:** nothing to do by hand.
+
 ## 0.5.0 (2026-12-03)
 
 - No more tool exceptions on the Slack connection. The three tools the platform lists as writes but that only read (`slack_list_user_channels`, `slack_read_list`, `slack_read_list_comments`) stay blocked with the other writes. Slack Lists were never used, and channels the search does not find are now looked up through a message link the owner pastes.
