@@ -3,6 +3,12 @@
 All notable changes to this kit. The version in `VERSION` is the one installed on an agent.
 `dam kit changes <agent>` shows what an update brings; `dam kit update <agent>` takes it.
 
+## 0.4.3 (2026-12-03)
+
+- Onboarding walks the owner through the write block in the web app (Settings → Connections → Tool access); the command line is only offered on request.
+- Questions use the platform's chat forms (`platform-chat-forms` skill, checked with `check_chat_form`) instead of a format written from memory, which the web chat showed as raw JSON.
+- **On update:** nothing to do by hand.
+
 ## 0.4.2 (2026-12-03)
 
 - Fix: onboarding without a Slack connection waited for a write block confirmation that has nothing to confirm. The write block step is now skipped when the owner goes without Slack.
@@ -19,7 +25,7 @@ All notable changes to this kit. The version in `VERSION` is the one installed o
 - `scripts/install.py`, `scripts/slack-guard.sh` and `scripts/slack-tools.txt` are gone, and with them the Slack entries in `permissions.allow` and `permissions.deny`. A test without them showed no refused Slack reads in auto mode.
 - A new Slack server is noticed by its tools, no longer by a SessionStart hook.
 - **On update** (in this order; the old block stays until the new one is confirmed):
-  1. **Platform block first.** List this agent's Slack servers and give the owner, for each one, this command: `dam connection scope <connection> --agent <agent> --write block --tool slack_list_user_channels=allow --tool slack_read_list=allow --tool slack_read_list_comments=allow`. A grant made before DAM 0.3.3 still allows every tool, so until this is set, only the old block below protects Slack. Wait until the owner confirms it is set for every Slack server.
+  1. **Platform block first.** List this agent's Slack servers and walk the owner, for each one, through the web app steps in ONBOARDING.md → Write block (Settings → Connections → the connection → **Tool access** next to this agent). A grant made before DAM 0.3.3 still allows every tool, so until this is set, only the old block below protects Slack. Wait until the owner confirms it is set for every Slack server.
   2. **No confirmation, no removal.** If the owner does not confirm (declines, skips, does not answer), stop here: keep the old block (hook, deny list, scripts) as it is and report that the update is only half done and why. If `~/scripts/slack-guard.sh` is already gone, the hook no longer blocks anything and only the deny list in `settings.json` still holds the known write tools: say so plainly. Next time the owner asks, start again at step 1.
   3. **Then remove the old block.** In `~/.claude/settings.json`, remove the `PreToolUse` entry that runs `slack-guard.sh`, the `SessionStart` entry that runs `install.py`, and every entry in `permissions.allow` and `permissions.deny` that starts with `mcp__` and names a Slack server. Keep everything else. Delete `~/.claude/.ai-briefing-owned-deny.json`, and `~/scripts/install.py`, `~/scripts/slack-guard.sh` and `~/scripts/slack-tools.txt` if still there. It takes effect from the next session.
 
