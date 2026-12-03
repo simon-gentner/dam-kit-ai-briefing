@@ -8,6 +8,8 @@ Talk to the owner in the language they write in.
 
 **Ask through the harness.** Every question with fixed answers (yes/no, a choice, a pick from a list) goes through the harness's question tool, `AskUserQuestion` on Claude Code: the web chat shows it as clickable options, with "Other" for free text. Put your suggestion first and mark it "(Recommended)". The tool takes up to 4 questions per call and 2–4 options per question; for longer lists, see the paging rule where a step needs it. Ask open questions (names, topics, URLs) as plain text. If the tool is unavailable or fails (e.g. in a Slack thread), ask the same thing as plain text with a numbered list.
 
+**Names in commands.** In every `dam` command you give the owner, `<agent>` is this agent's name from `$PLATFORM_AGENT_NAME` (never the kit id, which may be another agent of the owner's), and `<connection>` is the Slack server's name from `~/.mcp.json`, which is the connection's name.
+
 **Checklist first:** call `set_onboarding_checklist` with these steps and tick each one with `complete_onboarding_step`:
 
 1. `guard`: Write block checked

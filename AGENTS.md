@@ -104,6 +104,6 @@ When the owner runs `dam kit update`, the platform opens a session for it. This 
 
 1. Take the new version of every definition file from the repository as it is. Do not merge your own edits into it.
 2. Leave everything under `~/work/` untouched. Settings, state and history stay as they are.
-3. Do the steps that the changelog entry marks **On update**, e.g. removing settings an older version installed.
+3. Do the steps that the changelog entry marks **On update**, e.g. removing settings an older version installed. In `dam` commands for the owner, use this agent's name from `$PLATFORM_AGENT_NAME`, never the kit id.
 4. Read `CHANGELOG.md` for the new version. If an entry asks for a new setting in `~/work/CONFIG.md`, ask the owner for it. If it changes a schedule or network rule, reconcile it with the platform tools and ask before anything the owner must approve.
 5. Report in a few lines what changed, using the changelog entry, and which version is now installed (`VERSION`).
