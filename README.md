@@ -70,15 +70,11 @@ To watch channels in more than one workspace, add one Slack Account connection p
 
 The harness must be **Claude Code** (the kit allows nothing else).
 
-Then block the Slack write tools for the agent, once per Slack connection. The onboarding walks you through it in the web app:
+Slack writes stay blocked by the platform: a new Slack grant starts read-only, so there is nothing to set. The onboarding checks it for every Slack connection and, only if one still allows writes, walks you through it in the web app: **Settings → Connections**, expand the Slack connection, **Tool access** next to `ai-briefing`, set the group of write tools to **Block** with no exceptions, **Save**.
 
-1. **Settings → Connections**, expand the Slack connection, and click **Tool access** next to `ai-briefing`.
-2. Set the group of write tools to **Block**, and inside it `slack_list_user_channels`, `slack_read_list` and `slack_read_list_comments` to **Allow** (they only read, but the platform lists them as write tools).
-3. **Save**.
+Or on the command line: `dam connection scope slack-account --agent ai-briefing --write block`
 
-Or on the command line: `dam connection scope slack-account --agent ai-briefing --write block --tool slack_list_user_channels=allow --tool slack_read_list=allow --tool slack_read_list_comments=allow`
-
-**Keep the access per agent.** `dam connection scope <connection> --mode …` sets the access of the whole connection and resets the access of every agent that holds it, including the three read exceptions. Change a single agent with `--agent <agent>` instead.
+**Keep the access per agent.** `dam connection scope <connection> --mode …` sets the access of the whole connection and resets the access of every agent that holds it. Change a single agent with `--agent <agent>` instead.
 
 ### 4. Bind the channel
 
