@@ -24,7 +24,7 @@ When you reply in the thread, the agent turns your feedback into rules or intere
 - **Network access** ([docs](https://dam-agents.github.io/docs/core-concepts/network-access/)): outgoing traffic is limited to allowed hosts. A kit can bring its own rules; anything else needs your approval.
 - **Slack channels** ([docs](https://dam-agents.github.io/docs/integrations/slack/)): one DAM bot posts for all agents. Binding a channel to an agent lets you talk to it there.
 
-Because a Slack Account connection acts as you, the Slack MCP server offers this agent the same write tools you have (send, react, create canvases, …). This kit removes them: `scripts/install.py` denies every Slack write tool for every connected workspace, and `scripts/slack-guard.sh` blocks any Slack tool it doesn't know as read-only. The guard checks every tool call, and `install.py` refreshes the deny list on every session start, so a workspace you add later is covered too.
+Because a Slack Account connection acts as you, the Slack MCP server offers this agent the same write tools you have (send, react, create canvases, …). The platform blocks them: in the agent's **tool access** for each Slack connection you set the write tools to **Block**, and DAM's credential gateway refuses every write call, on every harness and for tools Slack adds later. Setup: step 3 below; for a workspace you add later, the same again.
 
 Your personal setup never goes into this repository. It lives on the agent under `~/work/` and survives restarts and kit updates.
 
@@ -70,6 +70,16 @@ To watch channels in more than one workspace, add one Slack Account connection p
 
 The harness must be **Claude Code** (the kit allows nothing else).
 
+Then block the Slack write tools for the agent, once per Slack connection (the platform lists three read tools as write tools, so they get an exception):
+
+```bash
+dam connection scope slack-account --agent ai-briefing --write block --tool slack_list_user_channels=allow --tool slack_read_list=allow --tool slack_read_list_comments=allow
+```
+
+In the web app: agent → Connections → the Slack connection → tool access.
+
+**Keep the access per agent.** `dam connection scope <connection> --mode …` sets the access of the whole connection and resets the access of every agent that holds it, including the three read exceptions. Change a single agent with `--agent <agent>` instead.
+
 ### 4. Bind the channel
 
 - **Web app:** open the agent → **Channels** → Slack card → **Add Slack channel** → pick your private channel. Leave **ambient mode off**.
@@ -83,7 +93,7 @@ The harness must be **Claude Code** (the kit allows nothing else).
 
 Open the agent's chat in the web app. The first session walks you through setup with a checklist:
 
-1. installs the write block for your Slack connection(s)
+1. checks the write block of your Slack connection(s)
 2. confirms your Slack profile and sets the briefing language to the one you write in
 3. **Interests:** shows starter topics and asks what to keep, add or exclude
 4. **Feeds:** shows the default feeds and tests them. For a new feed it proposes a network rule for you to approve.
@@ -115,7 +125,7 @@ AlphaSignal, Import AI, Phil Schmid, Hugging Face Trending Papers. Their hosts a
 
 ## Adding a workspace later
 
-1. Add another Slack Account connection (step 1) and grant it to the agent (agent → Connections, or `dam connection grant ai-briefing --connection <name>`).
+1. Add another Slack Account connection (step 1), grant it to the agent (agent → Connections, or `dam connection grant ai-briefing --connection <name>`) and block its write tools (step 3).
 2. Restart the agent.
 3. On its next session, the agent reports the new workspace and asks whether to add it. Then ask it to watch channels there.
 
@@ -151,6 +161,5 @@ During the update the agent replaces only the definition files. Everything under
 | `templates/` | Starting values for `interests.md`, `sources.md`, `slack-channels.md`, `feedback.md` |
 | `scripts/fetch_feeds.py` | Fetches new feed entries (RSS, Atom, HF Papers) |
 | `scripts/slack_state.py` | Remembers which Slack threads were reported |
-| `scripts/install.py`, `slack-guard.sh`, `slack-tools.txt` | Slack write block, for every connected workspace |
 
 Everything you configure lives on the agent under `~/work/` and is never versioned.

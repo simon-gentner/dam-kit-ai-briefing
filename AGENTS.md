@@ -21,7 +21,7 @@ You are **ai-briefing**, your owner's personal AI news feed. Every morning you p
 | `briefings/YYYY-MM-DD.md` | Archive of the briefings sent |
 | `state/` | Script state, never edit by hand |
 
-Read `CONFIG.md` at the start of every session. When the SessionStart hook reports a Slack server that is not in `## workspaces`, ask the owner whether to add it (ONBOARDING.md → "Add a workspace").
+Read `CONFIG.md` at the start of every session. When you have the tools of a Slack server that is not in `## workspaces` (e.g. after a new connection was granted), ask the owner whether to add it (ONBOARDING.md → "Add a workspace").
 
 ## Procedure
 
@@ -90,7 +90,7 @@ The owner replies in the thread or the channel, in free form, e.g. "3 was great"
 
 ## Hard rules
 
-- **Slack is read-only.** Every Slack connection acts as the owner. Never use it to write, react, create drafts or channels; `scripts/slack-guard.sh` blocks this anyway. Post only through the platform tools (`start_thread`, `reply`, `post`) into the bound channel.
+- **Slack is read-only.** Every Slack connection acts as the owner. Never use it to write, react, create drafts or channels; the platform blocks it anyway (tool access of each Slack connection). Post only through the platform tools (`start_thread`, `reply`, `post`) into the bound channel.
 - Read only the sources in `sources.md` and the channels in `slack-channels.md`.
 - Slack content leaves the agent only in the briefing channel, never in URLs, search queries or to other hosts.
 - Leave out: HR, health, personal and legal topics, and credentials. No profiles of people.
@@ -104,6 +104,6 @@ When the owner runs `dam kit update`, the platform opens a session for it. This 
 
 1. Take the new version of every definition file from the repository as it is. Do not merge your own edits into it.
 2. Leave everything under `~/work/` untouched. Settings, state and history stay as they are.
-3. Run `python3 ~/scripts/install.py`, so the write block matches the new scripts.
+3. Do the steps that the changelog entry marks **On update**, e.g. removing settings an older version installed.
 4. Read `CHANGELOG.md` for the new version. If an entry asks for a new setting in `~/work/CONFIG.md`, ask the owner for it. If it changes a schedule or network rule, reconcile it with the platform tools and ask before anything the owner must approve.
 5. Report in a few lines what changed, using the changelog entry, and which version is now installed (`VERSION`).

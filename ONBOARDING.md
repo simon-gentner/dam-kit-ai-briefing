@@ -10,7 +10,7 @@ Talk to the owner in the language they write in.
 
 **Checklist first:** call `set_onboarding_checklist` with these steps and tick each one with `complete_onboarding_step`:
 
-1. `guard`: Write block installed
+1. `guard`: Write block checked
 2. `owner`: Owner and language confirmed
 3. `interests`: Interests defined
 4. `sources`: Feeds defined
@@ -22,11 +22,7 @@ The agent's schedules stay on hold until step 9 completes onboarding.
 
 ## 1. Write block (`guard`)
 
-```bash
-python3 ~/scripts/install.py
-```
-
-The output lists `slack_servers`, the Slack connections of this agent. If the list is empty, no Slack connection is granted. Without one there is only the News block. Offer **Add a workspace** (below); the owner may also skip Slack.
+List this agent's Slack servers: every MCP server whose tools start with `slack_` (e.g. `slack-account`); `~/.mcp.json` lists them, each with a URL on `mcp.slack.com`. If the list is empty, no Slack connection is granted. Without one there is only the News block. Offer **Add a workspace** (below); the owner may also skip Slack.
 
 **Are all workspaces connected?** Each Slack connection covers exactly **one** workspace. A channel in a workspace without its own connection is invisible to this agent, and searching for it ends in "not found". So, when the list is not empty, name the connected servers and ask with `AskUserQuestion`: *"Are all Slack workspaces you want me to cover connected?"*
 
@@ -34,7 +30,13 @@ The output lists `slack_servers`, the Slack connections of this agent. If the li
 - **"I need to add one":** walk through **Add a workspace** (below). A new connection reaches the agent only after a restart, so stop onboarding here and tell the owner: *after the restart, come back to this chat and write "continue".* Then start again at step 1; every step is safe to repeat.
 - **"I'm not sure":** explain how to tell: in Slack, the workspace switcher shows every workspace they are in, and a message link of a channel shows its workspace in the domain (`https://<workspace>.slack.com/archives/…`). A channel that later cannot be found is the typical sign of a missing connection.
 
-If the script reports "Not the Claude Code harness", tell the owner clearly that the Slack write tools are **not** blocked, and recommend Claude Code.
+**Write block.** The platform blocks Slack writes, not this agent: the owner sets it in this agent's tool access for each Slack connection, and the credential gateway then refuses every write call on every harness, including tools Slack adds later. Give the owner this command for each Slack server, with this agent's name and the server's connection name filled in:
+
+```bash
+dam connection scope <connection> --agent <agent> --write block --tool slack_list_user_channels=allow --tool slack_read_list=allow --tool slack_read_list_comments=allow
+```
+
+In the web app, the same is under the agent's connections → the Slack connection → tool access: write tools **Block**, and `slack_list_user_channels`, `slack_read_list` and `slack_read_list_comments` **Allow** (the platform lists these three reads as write tools). It takes effect at once, without a restart, and `dam connection scope <connection> --agent <agent>` shows the result. Ask the owner to confirm it is set for every Slack server, and do not continue before they have.
 
 Say once, in plain words: *This agent reads Slack as you. Never share it, and bind it only to a private channel with only you in it.*
 
@@ -124,9 +126,9 @@ Guide the owner through these steps, with this agent's name filled in for `<agen
 2. **Create the connection:**
    - Web app: Settings → Connections → **Add connection** → Apps → **Slack Account** → **New**. In Slack's login dialog, pick that workspace in the top-right corner.
    - CLI: `dam connection connect slack --name slack-<workspace>`, and pick the workspace in the login dialog.
-3. **Grant it to this agent:** in the web app under the agent's connections, or `dam connection grant <agent> --connection slack-<workspace>`.
+3. **Grant it to this agent:** in the web app under the agent's connections, or `dam connection grant <agent> --connection slack-<workspace>`. Then block its write tools for this agent: the command or web app path from step 1 → Write block.
 4. **Restart the agent:** in the web app, or `dam agent restart <agent>`.
 
 If Slack's login dialog does not offer the workspace, the DAM Slack app is not installed there; only that workspace's admins can add it.
 
-After the restart, the SessionStart hook reports the new server. Run the "workspaces" part of step 2 for it, add the row to `## workspaces` and confirm it in one sentence. Ask whether to look up any channels there again that were not found before. The hook installs the write block for the new server itself.
+After the restart, the new server's Slack tools are there. Run the "workspaces" part of step 2 for it, add the row to `## workspaces` and confirm it in one sentence. Ask whether to look up any channels there again that were not found before. Make sure the owner blocked its write tools (step on the write block above).

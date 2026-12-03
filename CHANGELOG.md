@@ -3,6 +3,16 @@
 All notable changes to this kit. The version in `VERSION` is the one installed on an agent.
 `dam kit changes <agent>` shows what an update brings; `dam kit update <agent>` takes it.
 
+## 0.4.0 (2026-12-03)
+
+- The Slack write block is now the platform's: since DAM 0.3.3 the owner sets per agent and connection which Slack tools are allowed, and the credential gateway refuses every write call, on every harness and for tools Slack adds later. Onboarding gives the command.
+- `scripts/install.py`, `scripts/slack-guard.sh` and `scripts/slack-tools.txt` are gone, and with them the Slack entries in `permissions.allow` and `permissions.deny`. A test without them showed no refused Slack reads in auto mode.
+- A new Slack server is noticed by its tools, no longer by a SessionStart hook.
+- **On update** (in this order; the old block stays until the new one is confirmed):
+  1. **Platform block first.** List this agent's Slack servers and give the owner, for each one, this command: `dam connection scope <connection> --agent <agent> --write block --tool slack_list_user_channels=allow --tool slack_read_list=allow --tool slack_read_list_comments=allow`. A grant made before DAM 0.3.3 still allows every tool, so until this is set, only the old block below protects Slack. Wait until the owner confirms it is set for every Slack server.
+  2. **No confirmation, no removal.** If the owner does not confirm (declines, skips, does not answer), stop here: keep the old block (hook, deny list, scripts) as it is and report that the update is only half done and why. If `~/scripts/slack-guard.sh` is already gone, the hook no longer blocks anything and only the deny list in `settings.json` still holds the known write tools: say so plainly. Next time the owner asks, start again at step 1.
+  3. **Then remove the old block.** In `~/.claude/settings.json`, remove the `PreToolUse` entry that runs `slack-guard.sh`, the `SessionStart` entry that runs `install.py`, and every entry in `permissions.allow` and `permissions.deny` that starts with `mcp__` and names a Slack server. Keep everything else. Delete `~/.claude/.ai-briefing-owned-deny.json`, and `~/scripts/install.py`, `~/scripts/slack-guard.sh` and `~/scripts/slack-tools.txt` if still there. It takes effect from the next session.
+
 ## 0.3.5 (2026-11-26)
 
 - Faster briefings: Slack candidates for `slack_state.py filter` now hold only `channel`, `ts` and `replies`. Copying every message text into the candidate list took about half a minute per run; the agent already has the text from reading the channel.
