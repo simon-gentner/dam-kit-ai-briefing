@@ -3,6 +3,11 @@
 All notable changes to this kit. The version in `VERSION` is the one installed on an agent.
 `dam kit changes <agent>` shows what an update brings; `dam kit update <agent>` takes it.
 
+## 0.4.2 (2026-12-03)
+
+- Fix: onboarding without a Slack connection waited for a write block confirmation that has nothing to confirm. The write block step is now skipped when the owner goes without Slack.
+- **On update:** nothing to do by hand.
+
 ## 0.4.1 (2026-12-03)
 
 - Fix: commands for the owner could name the kit id as the agent (e.g. `--agent ai-briefing`), which may be another agent of the owner's. Onboarding and kit updates now take the agent's name from `$PLATFORM_AGENT_NAME`.

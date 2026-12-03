@@ -32,7 +32,7 @@ List this agent's Slack servers: every MCP server whose tools start with `slack_
 - **"I need to add one":** walk through **Add a workspace** (below). A new connection reaches the agent only after a restart, so stop onboarding here and tell the owner: *after the restart, come back to this chat and write "continue".* Then start again at step 1; every step is safe to repeat.
 - **"I'm not sure":** explain how to tell: in Slack, the workspace switcher shows every workspace they are in, and a message link of a channel shows its workspace in the domain (`https://<workspace>.slack.com/archives/…`). A channel that later cannot be found is the typical sign of a missing connection.
 
-**Write block.** The platform blocks Slack writes, not this agent: the owner sets it in this agent's tool access for each Slack connection, and the credential gateway then refuses every write call on every harness, including tools Slack adds later. Give the owner this command for each Slack server, with this agent's name and the server's connection name filled in:
+**Write block** (skip it, and the sentence after it, when the owner goes without Slack). The platform blocks Slack writes, not this agent: the owner sets it in this agent's tool access for each Slack connection, and the credential gateway then refuses every write call on every harness, including tools Slack adds later. Give the owner this command for each Slack server, with this agent's name and the server's connection name filled in:
 
 ```bash
 dam connection scope <connection> --agent <agent> --write block --tool slack_list_user_channels=allow --tool slack_read_list=allow --tool slack_read_list_comments=allow
