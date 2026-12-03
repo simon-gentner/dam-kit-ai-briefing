@@ -29,9 +29,11 @@ connections:
   - accepts: [slack]
     required: false
     note: >-
-      Your own Slack account, read-only (block its write tools in this agent's tool
-      access, ONBOARDING.md → Write block), for the Community block. Without it there is
-      only News from feeds. You can add more workspaces later.
+      Optional: your own Slack account, for the Community block from Slack
+      channels. Without it, the briefing has only News from feeds. No connection
+      yet? Click Connect and pick your workspace in Slack's login dialog. More
+      workspaces can be added later; the onboarding shows how, and also how to
+      make the agent read-only in Slack.
 
 channels:
   - type: slack

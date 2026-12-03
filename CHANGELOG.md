@@ -3,6 +3,12 @@
 All notable changes to this kit. The version in `VERSION` is the one installed on an agent.
 `dam kit changes <agent>` shows what an update brings; `dam kit update <agent>` takes it.
 
+## 0.4.4 (2026-12-03)
+
+- The kit asks for one Slack connection. A second, optional slot showed the same connection twice in the starter kit dialog and left no way to add another one there. More workspaces are added after creation (ONBOARDING.md → Add a workspace).
+- The connection note in the dialog speaks to the web app (Connect, Slack's login dialog) instead of the CLI and this repository's files.
+- **On update:** nothing to do by hand.
+
 ## 0.4.3 (2026-12-03)
 
 - Onboarding walks the owner through the write block in the web app (Settings → Connections → Tool access); the command line is only offered on request.
